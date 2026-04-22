@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>团队版 Claw 发布介绍</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    @font-face {
+      font-family: 'PingFang SC';
+      src: local('PingFang SC'), local('PingFang-SC-Regular');
+    }
+    
+    body {
+      font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #060a0f;
+      color: #e6edf3;
+    }
+    
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 60px 80px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+    
+    .tag-blue { background: rgba(88,166,255,0.15); color: #58a6ff; }
+    .tag-purple { background: rgba(188,140,255,0.15); color: #bc8cff; }
+    .tag-teal { background: rgba(63,185,80,0.15); color: #3fb950; }
+    .tag-orange { background: rgba(240,136,62,0.15); color: #f0883e; }
+    .tag-red { background: rgba(248,81,73,0.15); color: #f85149; }
+    
+    h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+    
+    h2 {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+    
+    h3 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #58a6ff, #bc8cff);
+      border-radius: 2px;
+      margin-bottom: 32px;
+    }
+    
+    .slide-number {
+      position: absolute;
+      bottom: 30px;
+      right: 50px;
+      font-size: 14px;
+      color: rgba(139,148,158,0.6);
+      font-weight: 500;
+    }
+    
+    .section-num {
+      position: absolute;
+      top: 40px;
+      right: 60px;
+      font-size: 180px;
+      font-weight: 900;
+      opacity: 0.04;
+      line-height: 1;
+      pointer-events: none;
+    }
+    
+    .subtitle {
+      font-size: 22px;
+      color: #8b949e;
+      line-height: 1.6;
+    }
+    
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      flex: 1;
+    }
+    
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      flex: 1;
+    }
+    
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    
+    .card h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #58a6ff;
+    }
+    
+    .card p {
+      font-size: 15px;
+      color: #8b949e;
+      line-height: 1.6;
+    }
+    
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    ul li {
+      font-size: 18px;
+      color: #c9d1d9;
+      margin-bottom: 14px;
+      padding-left: 28px;
+      position: relative;
+      line-height: 1.5;
+    }
+    
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #58a6ff;
+      font-weight: 600;
+    }
+    
+    .highlight { color: #58a6ff; font-weight: 600; }
+    .highlight-blue { color: #58a6ff; font-weight: 600; }
+    .highlight-green { color: #3fb950; font-weight: 600; }
+    .highlight-purple { color: #bc8cff; font-weight: 600; }
+    .highlight-orange { color: #f0883e; font-weight: 600; }
+    .highlight-red { color: #f85149; font-weight: 600; }
+    
+    .big-number {
+      font-size: 72px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #58a6ff, #bc8cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+    
+    table th {
+      background: rgba(88,166,255,0.1);
+      padding: 14px 16px;
+      text-align: left;
+      font-weight: 600;
+      color: #58a6ff;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #c9d1d9;
+    }
+    
+    .flow-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    
+    .flow-item {
+      background: rgba(88,166,255,0.1);
+      border: 1px solid rgba(88,166,255,0.3);
+      border-radius: 8px;
+      padding: 16px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #c9d1d9;
+    }
+    
+    .flow-arrow {
+      font-size: 20px;
+      color: #58a6ff;
+    }
+    
+    .warning-box {
+      background: rgba(248,81,73,0.1);
+      border-left: 3px solid #f85149;
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .success-box {
+      background: rgba(63,185,80,0.1);
+      border-left: 3px solid #3fb950;
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .info-box {
+      background: rgba(88,166,255,0.1);
+      border-left: 3px solid #58a6ff;
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .code-block {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 20px;
+      font-family: 'SF Mono', 'Consolas', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    
+    .code-comment { color: #6e7681; }
+    .code-keyword { color: #ff7b72; }
+    .code-string { color: #a5d6ff; }
+    .code-var { color: #ffa657; }
+    
+    .bg-dark { background: linear-gradient(135deg, #0d1117 0%, #161b22 100%); }
+    .bg-blue { background: linear-gradient(135deg, #0d2137 0%, #0d3b5e 100%); }
+    .bg-purple { background: linear-gradient(135deg, #1a0d2e 0%, #2d1b5e 100%); }
+    .bg-teal { background: linear-gradient(135deg, #0d2b2b 0%, #0d4040 100%); }
+    .bg-orange { background: linear-gradient(135deg, #2b1a0d 0%, #3d2a0d 100%); }
+    .bg-red { background: linear-gradient(135deg, #2d0d0d 0%, #4a1010 100%); }
+    
+    .cover-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .cover-content h1 {
+      font-size: 68px;
+      margin-bottom: 32px;
+    }
+    
+    .cover-content .subtitle {
+      font-size: 24px;
+      max-width: 800px;
+      margin-bottom: 40px;
+    }
+    
+    .cover-meta {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+    
+    .cover-meta-item {
+      text-align: center;
+    }
+    
+    .cover-meta-item .label {
+      font-size: 12px;
+      color: #6e7681;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    
+    .cover-meta-item .value {
+      font-size: 18px;
+      color: #8b949e;
+    }
+    
+    .qa-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .qa-content h1 {
+      font-size: 80px;
+      margin-bottom: 24px;
+    }
+    
+    .qa-content .subtitle {
+      font-size: 20px;
+      color: #6e7681;
+    }
+  </style>
+  
+  <style id="ppt-engine-style">
+    html, body { height: 100%; overflow: hidden; }
+    body { display: flex; flex-direction: column; background: #060a0f; }
+    
+    #ppt-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+    }
+    
+    #ppt-slide-viewport {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+    }
+    
+    #ppt-slide-viewport .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1280px;
+      min-height: 720px;
+      height: 720px;
+      margin: 0;
+      border-radius: 8px;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      transform: translateX(30px);
+      overflow: hidden;
+    }
+    
+    #ppt-slide-viewport .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    #ppt-slide-viewport .slide.exit-left {
+      display: flex;
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    
+    .speech {
+      visibility: hidden;
+      position: absolute;
+      pointer-events: none;
+    }
+    
+    #ppt-controls {
+      flex-shrink: 0;
+      height: 180px;
+      background: #0d1117;
+      border-top: 1px solid #30363d;
+      display: grid;
+      grid-template-columns: 160px 1fr 200px;
+      gap: 0;
+      overflow: hidden;
+    }
+    
+    #ppt-controls.hidden { display: none; }
+    
+    #ctrl-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #30363d;
+      padding: 16px;
+      gap: 8px;
+    }
+    
+    #ctrl-page-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: #58a6ff;
+      line-height: 1;
+    }
+    
+    #ctrl-page-total {
+      font-size: 14px;
+      color: #8b949e;
+    }
+    
+    #ctrl-progress {
+      width: 100%;
+      height: 4px;
+      background: #21262d;
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    
+    #ctrl-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #58a6ff, #bc8cff);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+    
+    #ctrl-speech {
+      padding: 16px 24px;
+      overflow-y: auto;
+      border-right: 1px solid #30363d;
+    }
+    
+    #ctrl-speech-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #58a6ff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    
+    #ctrl-speech-text {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #8b949e;
+    }
+    
+    #ctrl-speech-text strong { color: #c9d1d9; }
+    
+    #ctrl-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+    }
+    
+    #ctrl-timer {
+      font-size: 28px;
+      font-weight: 700;
+      color: #e6edf3;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    
+    #ctrl-timer:hover { background: #21262d; }
+    #ctrl-timer.running { color: #3fb950; }
+    #ctrl-timer.paused { color: #f0883e; }
+    
+    #ctrl-buttons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    
+    .ctrl-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #30363d;
+      background: #161b22;
+      border-radius: 8px;
+      color: #c9d1d9;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      position: relative;
+    }
+    
+    .ctrl-btn:hover {
+      background: #21262d;
+      border-color: #58a6ff;
+      color: #58a6ff;
+    }
+    
+    .ctrl-btn[title]:hover::after {
+      content: attr(title);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    
+    #ctrl-kbd-hint {
+      font-size: 11px;
+      color: #484f58;
+      text-align: center;
+      line-height: 1.5;
+    }
+    
+    #ppt-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    
+    #ppt-overlay.black { background: #000; opacity: 1; pointer-events: all; }
+    #ppt-overlay.white { background: #fff; opacity: 1; pointer-events: all; }
+    
+    #ppt-overview {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      background: rgba(6,10,15,0.96);
+      overflow-y: auto;
+      padding: 40px;
+    }
+    
+    #ppt-overview.visible { display: block; }
+    
+    #ppt-overview h3 {
+      color: #8b949e;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    
+    #ppt-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .overview-thumb {
+      cursor: pointer;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: border-color 0.15s, transform 0.15s;
+      position: relative;
+    }
+    
+    .overview-thumb:hover {
+      border-color: #58a6ff;
+      transform: scale(1.02);
+    }
+    
+    .overview-thumb.current {
+      border-color: #bc8cff;
+      box-shadow: 0 0 0 2px rgba(188,140,255,0.3);
+    }
+    
+    .overview-thumb-inner {
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      position: relative;
+      background: #0d1117;
+    }
+    
+    .overview-thumb-inner .slide-clone {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1280px;
+      height: 720px;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    
+    .overview-thumb-label {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 600;
+    }
+    
+    :fullscreen #ppt-controls { display: none !important; }
+    :fullscreen #edit-bar { display: none !important; }
+    :fullscreen #ppt-stage { height: 100vh; }
+    :fullscreen body { flex-direction: column; }
+    
+    body.presenter-mode #ppt-stage { height: 50vh; }
+    
+    body.presenter-mode #ppt-controls {
+      height: calc(50vh - 1px);
+      grid-template-columns: 220px 1fr 240px;
+    }
+    
+    body.presenter-mode #ctrl-speech { padding: 20px 28px; }
+    body.presenter-mode #ctrl-speech-text { font-size: 15px; line-height: 1.7; }
+    body.presenter-mode #ppt-next-preview { display: block; }
+    
+    #ppt-next-preview {
+      display: none;
+      width: 280px;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      background: #0d1117;
+    }
+    
+    #ppt-next-preview .slide-clone {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1280px;
+      height: 720px;
+      transform-origin: top left;
+      transform: scale(calc(280/1280));
+      pointer-events: none;
+    }
+    
+    #ppt-next-label {
+      font-size: 11px;
+      color: #484f58;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    #edit-bar {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 6px 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      font-family: -apple-system, 'PingFang SC', sans-serif;
+    }
+    
+    #edit-toggle-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid #30363d;
+      background: #0d1117;
+      color: #8b949e;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    
+    #edit-toggle-btn:hover {
+      border-color: #58a6ff;
+      color: #58a6ff;
+    }
+    
+    #edit-toggle-btn.active {
+      background: rgba(88,166,255,0.15);
+      border-color: #58a6ff;
+      color: #58a6ff;
+    }
+    
+    #edit-save-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(63,185,80,0.4);
+      background: rgba(63,185,80,0.12);
+      color: #3fb950;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    
+    #edit-save-btn:hover { background: rgba(63,185,80,0.22); }
+    #edit-save-btn.visible { display: flex; }
+    
+    #edit-export-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(188,140,255,0.4);
+      background: rgba(188,140,255,0.12);
+      color: #bc8cff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    
+    #edit-export-btn:hover { background: rgba(188,140,255,0.22); }
+    #edit-export-btn.visible { display: flex; }
+    
+    #edit-hint {
+      display: none;
+      font-size: 11px;
+      color: #484f58;
+      padding: 0 4px;
+    }
+    
+    #edit-hint.visible { display: inline; }
+    
+    body.edit-mode .slide { cursor: text; }
+    
+    body.edit-mode [contenteditable="true"] {
+      outline: none;
+      border-radius: 3px;
+      transition: background 0.15s;
+    }
+    
+    body.edit-mode [contenteditable="true"]:hover {
+      background: rgba(88,166,255,0.08);
+      cursor: text;
+    }
+    
+    body.edit-mode [contenteditable="true"]:focus {
+      background: rgba(88,166,255,0.12);
+      box-shadow: 0 0 0 1px rgba(88,166,255,0.4);
+    }
+    
+    body.edit-mode #ctrl-speech-text [contenteditable="true"]:hover {
+      background: rgba(88,166,255,0.1);
+    }
+    
+    #edit-toast {
+      position: fixed;
+      bottom: 200px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 13px;
+      color: #c9d1d9;
+      font-family: -apple-system, 'PingFang SC', sans-serif;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    
+    #edit-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- SLIDE 1 - Cover -->
+<div class="slide bg-dark">
+  <div class="cover-content">
+    <h1>团队版 Claw 发布介绍</h1>
+    <div class="divider" style="margin: 0 auto 32px;"></div>
+    <p class="subtitle">围绕团队协作、企业权限、安全隔离、知识沉淀和技能分发<br>打造真正落地到日常办公场景的 Team Edition</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">版本</div>
+        <div class="value">Team Edition</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">发布时间</div>
+        <div class="value">2024</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">1 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>大家好，今天我要向大家介绍团队版 Claw 的正式发布。经过一轮完整的内部打磨，我们正式对外发布团队版 OpenClaw。这次发布的重点，不是把开源 OpenClaw 简单搬进公司环境，而是围绕团队协作、企业权限、安全隔离、知识沉淀和技能分发，做了一套能够真正落地到日常办公场景里的 Team Edition。
+</div>
+
+<!-- SLIDE 2 - 目录 -->
+<div class="slide bg-blue">
+  <div class="section-num">01</div>
+  <div class="tag tag-blue">目录</div>
+  <h2>本次发布主要内容</h2>
+  <div class="divider"></div>
+  <div class="three-col" style="grid-template-columns: 1fr 1fr;">
+    <div>
+      <div class="card" style="margin-bottom: 20px;">
+        <h4>第一章</h4>
+        <p>围绕团队协作场景重做核心体验</p>
+      </div>
+      <div class="card" style="margin-bottom: 20px;">
+        <h4>第二章</h4>
+        <p>claw_service：企业凭证与 Agent 彻底解耦</p>
+      </div>
+      <div class="card">
+        <h4>第三章</h4>
+        <p>不只回答问题，还会把知识留下来</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom: 20px;">
+        <h4>第四章</h4>
+        <p>补齐团队自己的 Skill Hub</p>
+      </div>
+      <div class="card" style="margin-bottom: 20px;">
+        <h4>第五章</h4>
+        <p>架构层次与能力总结</p>
+      </div>
+      <div class="card">
+        <h4>第六章</h4>
+        <p>后续计划与体验方式</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">2 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>本次发布内容共分为六个部分。首先介绍围绕团队协作场景重做的核心体验，然后讲解 claw_service 如何实现企业凭证与 Agent 的彻底解耦，接着展示知识沉淀能力，再到技能分发体系 Kskill Hub，最后总结架构层次并介绍后续计划。
+</div>
+
+<!-- SLIDE 3 - 第一章 -->
+<div class="slide bg-purple">
+  <div class="section-num">01</div>
+  <div class="tag tag-purple">第一章</div>
+  <h2>围绕团队协作场景<br>重做核心体验</h2>
+  <div class="divider"></div>
+  <p class="subtitle">Kim 渠道成为真正可长期使用的团队协作入口</p>
+  <div class="slide-number">3 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>接下来进入第一章。团队版最核心的变化，首先发生在 Agent 本体。我们把 Kim 渠道做成了真正可长期使用的团队协作入口，而不只是一个消息收发适配层。
+</div>
+
+<!-- SLIDE 4 - Kim 渠道功能 -->
+<div class="slide bg-dark">
+  <div class="section-num">01</div>
+  <div class="tag tag-blue">第一章</div>
+  <h2>Kim 渠道团队协作功能</h2>
+  <div class="divider"></div>
+  <div class="two-col">
+    <div>
+      <ul>
+        <li>基于 MixCard 的<span class="highlight-blue">原位流式更新</span></li>
+        <li><span class="highlight-blue">长任务进度卡片</span>实时展示</li>
+        <li>流式过程中的<span class="highlight-orange">中断转向按钮</span></li>
+        <li>群聊消息日志沉淀</li>
+        <li>群组和私聊分别设计的<span class="highlight-purple">并发隔离机制</span></li>
+      </ul>
+      <div class="success-box" style="margin-top: 30px;">
+        <strong>核心价值：</strong>Agent 输出不再是"等很久后一次性吐出"，而是可被持续观察、中断、回收的完整交互过程
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>交互体验升级</h4>
+        <p>从传统的"提问-等待-回答"模式，升级为"实时观察-中途介入-可靠回收"的协作模式</p>
+      </div>
+      <div class="card" style="margin-top: 16px;">
+        <h4>团队协作友好</h4>
+        <p>支持群聊场景下的多用户并发，每个群组和私聊都有独立的隔离机制</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">4 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>当前实现已经支持基于 MixCard 的原位流式更新、长任务进度卡片、流式过程中的中断转向按钮、群聊消息日志沉淀，以及面向群组和私聊分别设计的并发隔离机制。对使用者来说，这意味着 Agent 的输出不再是"等很久后一次性吐出一大段文本"，而是可以在团队 IM 中被持续观察、被中途打断、被可靠回收和继续协作的完整交互过程。
+</div>
+
+<!-- SLIDE 5 - 认证与隔离 -->
+<div class="slide bg-blue">
+  <div class="section-num">01</div>
+  <div class="tag tag-blue">第一章</div>
+  <h2>认证与隔离机制</h2>
+  <div class="divider"></div>
+  <div class="two-col">
+    <div>
+      <h3 style="font-size: 22px; margin-bottom: 20px;">企业部署安全方案</h3>
+      <ul>
+        <li>Kim 用户和群组通过 Agent Template 自动生成<span class="highlight-blue">独立 workspace</span></li>
+        <li>绑定独立 Linux 用户，以原生 <span class="highlight">uid/gid</span> 降权方式运行 exec</li>
+        <li>结合 <span class="highlight-purple">workspaceOnly</span>、deny list 限制访问范围</li>
+        <li>群组白名单和 <span class="highlight-orange">lane 隔离</span>双重保护</li>
+      </ul>
+    </div>
+    <div>
+      <div class="warning-box">
+        <strong>安全目标：</strong>把多用户、多群组场景下最危险的越权面收得比较干净
+      </div>
+      <div class="card" style="margin-top: 20px;">
+        <h4>隔离层级</h4>
+        <div class="flow-box" style="flex-wrap: wrap;">
+          <div class="flow-item">Workspace</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item">Linux User</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item">File System</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item">Network Lane</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">5 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>我们补齐了企业部署真正关心的认证与隔离部分。Kim 用户和群组都通过 Agent Template 自动生成独立 workspace，绑定独立 Linux 用户，以原生 uid/gid 降权方式运行 exec，结合 workspaceOnly、deny list、群组白名单和 lane 隔离，把多用户、多群组场景下最危险的越权面收得比较干净。
+</div>
+
+<!-- SLIDE 6 - 第二章 -->
+<div class="slide bg-orange">
+  <div class="section-num">02</div>
+  <div class="tag tag-orange">第二章</div>
+  <h2>claw_service<br>企业凭证与 Agent 彻底解耦</h2>
+  <div class="divider"></div>
+  <p class="subtitle">Agent 如何安全地接入企业能力</p>
+  <div class="slide-number">6 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>接下来进入第二章。如果说团队版 Claw 本体解决的是"Agent 如何进入团队工作流"，那么 claw_service 解决的就是"Agent 如何安全地接入企业能力"。
+</div>
+
+<!-- SLIDE 7 - claw_service 定位 -->
+<div class="slide bg-dark">
+  <div class="section-num">02</div>
+  <div class="tag tag-orange">第二章</div>
+  <h2>claw_service 定位</h2>
+  <div class="divider"></div>
+  <div class="two-col">
+    <div>
+      <div class="warning-box">
+        <strong>问题：</strong>AI Agent 需要调用消息、文档、知识库等内部 API，但把 AppKey、SecretKey 或用户 token 直接暴露给模型和 skill 脚本的做法不可接受
+      </div>
+      <div class="success-box" style="margin-top: 20px;">
+        <strong>方案：</strong>claw_service 作为本机可信、结构化 JSON 接口的后端代理层，凭证只存在服务侧，Agent 永远只处理业务参数和结构化结果
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>服务定位</h4>
+        <p style="margin-bottom: 16px;">不是辅助脚本，而是团队版架构里的<span class="highlight-red">关键安全层</span></p>
+        <div class="flow-box">
+          <div class="flow-item">Agent</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item" style="background: rgba(248,81,73,0.2); border-color: rgba(248,81,73,0.5);">claw_service</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item">企业 API</div>
+        </div>
+        <p style="margin-top: 16px; font-size: 14px; color: #6e7681;">凭证隔离于 Agent 之外，永不接触明文密钥</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">7 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>在很多企业场景里，AI Agent 需要调用消息、文档、知识库等内部 API，但任何把 AppKey、SecretKey 或用户 token 直接暴露给模型和 skill 脚本的做法，都不可接受。claw_service 的定位是一个本机可信、结构化 JSON 接口的后端代理层：Kim 消息、企业文档、知识库访问统一走本地 HTTP API，凭证只存在服务侧，Agent 永远只处理业务参数和结构化结果，不接触明文密钥。这套服务不是辅助脚本，而是团队版架构里的关键安全层。
+</div>
+
+<!-- SLIDE 8 - claw_service 能力 -->
+<div class="slide bg-blue">
+  <div class="section-num">02</div>
+  <div class="tag tag-orange">第二章</div>
+  <h2>claw_service 能力边界</h2>
+  <div class="divider"></div>
+  <table style="margin-top: 20px;">
+    <thead>
+      <tr>
+        <th style="width: 200px;">能力</th>
+        <th>说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="highlight-blue">凭证隔离</span></td>
+        <td>消息域和文档域分离，凭证不跨域传递</td>
+      </tr>
+      <tr>
+        <td><span class="highlight-green">身份校验</span></td>
+        <td>per-user token，确保每次调用可追溯到具体用户</td>
+      </tr>
+      <tr>
+        <td><span class="highlight-purple">Admin API</span></td>
+        <td>保护管理接口，防止未授权访问</td>
+      </tr>
+      <tr>
+        <td><span class="highlight-orange">审计日志</span></td>
+        <td>按日滚动的 JSONL，完整记录调用链路</td>
+      </tr>
+      <tr>
+        <td><span class="highlight">Token 补发</span></td>
+        <td>与 Kim 模板用户自动联动，无需手动配置</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="slide-number">8 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>claw_service 已具备完整的能力边界：凭证隔离确保消息域和文档域分离，身份校验支持 per-user token，Admin API 保护管理接口，审计日志按日滚动，Token 补发与 Kim 模板用户自动联动。团队版不仅能"发消息、读写文档"，还能明确知道谁在调用、调用了什么、失败在哪里，以及如何在多用户环境里把调用权限和模型上下文隔离开。
+</div>
+
+<!-- SLIDE 9 - 团队知识库 -->
+<div class="slide bg-dark">
+  <div class="section-num">02</div>
+  <div class="tag tag-orange">第二章</div>
+  <h2>团队知识库统一服务层</h2>
+  <div class="divider"></div>
+  <div class="two-col">
+    <div>
+      <p style="font-size: 18px; color: #c9d1d9; line-height: 1.7; margin-bottom: 24px;">
+        claw_service 把团队知识库能力纳入统一服务层，通过 <span class="highlight-blue">service-backed skills</span> 接到 Agent 工作流
+      </p>
+      <div class="card">
+        <h4>知识库链路能力</h4>
+        <ul style="margin: 0;">
+          <li><span class="highlight-purple">browse</span> — 浏览知识库结构</li>
+          <li><span class="highlight-green">search</span> — 多路召回检索</li>
+          <li><span class="highlight-orange">review</span> — 文档快照队列管理</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="success-box">
+        <strong>核心能力：</strong>OpenClaw 不再只是工具调用壳，而是真正具备"查知识、引用知识、沉淀知识"的闭环
+      </div>
+      <div class="info-box" style="margin-top: 20px;">
+        <strong>数据流向：</strong>知识库 → service-backed skills → Agent 工作流 → 结构化结果返回
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">9 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>进一步地，claw_service 也把团队知识库能力纳入了统一服务层。知识库 browse、search、review 等链路都已经通过 service-backed skills 接到 Agent 工作流中，OpenClaw 侧不再只是一个工具调用壳，而是真正具备"查知识、引用知识、沉淀知识"的闭环。
+</div>
+
+<!-- SLIDE 10 - 第三章 -->
+<div class="slide bg-teal">
+  <div class="section-num">03</div>
+  <div class="tag tag-teal">第三章</div>
+  <h2>不只回答问题<br>还会把知识留下来</h2>
+  <div class="divider"></div>
+  <p class="subtitle">把 OpenClaw 当作团队知识基础设施的一部分来建设</p>
+  <div class="slide-number">10 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>接下来进入第三章。团队版的另一个明显区别，是我们没有把 OpenClaw 当作一次性问答工具，而是把它当作团队知识基础设施的一部分来建设。
+</div>
+
+<!-- SLIDE 11 - 知识库技能工作流 -->
+<div class="slide bg-dark">
+  <div class="section-num">03</div>
+  <div class="tag tag-teal">第三章</div>
+  <h2>知识库技能工作流</h2>
+  <div class="divider"></div>
+  <div class="three-col">
+    <div class="card">
+      <h4>kb 技能</h4>
+      <ul style="margin: 0;">
+        <li>浏览知识库</li>
+        <li>列出文档</li>
+        <li>读取文档全文</li>
+        <li>多库并发检索</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>多路召回</h4>
+      <ul style="margin: 0;">
+        <li>hybrid 混合检索</li>
+        <li>vector 向量检索</li>
+        <li>BM25 关键词检索</li>
+        <li>tag 加权选库</li>
+        <li>RRF 融合排序</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>review 链路</h4>
+      <ul style="margin: 0;">
+        <li>企业文档抓取</li>
+        <li>快照送入队列</li>
+        <li>待处理入库</li>
+        <li>知识治理空间</li>
+      </ul>
+    </div>
+  </div>
+  <div class="success-box" style="margin-top: 24px;">
+    <strong>价值：</strong>让 Agent 能在真实团队语境里找到更相关的答案
+  </div>
+  <div class="slide-number">11 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>在实例默认 workspace 中，知识库技能已经形成了比较完整的工作流。kb 技能支持浏览知识库、列出文档、读取文档全文，也支持多库并发检索。多路召回结合 hybrid、vector、BM25，配合 tag 加权选库和 RRF 融合。review 链路支持把企业文档抓取成快照送入待处理队列，为后续入库和知识治理留出空间。这让 Agent 能在真实团队语境里找到更相关的答案。
+</div>
+
+<!-- SLIDE 12 - 知识蒸馏 -->
+<div class="slide bg-blue">
+  <div class="section-num">03</div>
+  <div class="tag tag-teal">第三章</div>
+  <h2>知识蒸馏机制</h2>
+  <div class="divider"></div>
+  <div class="two-col">
+    <div>
+      <h3 style="font-size: 22px; margin-bottom: 20px;">knowledge-distillery 技能</h3>
+      <ul>
+        <li>从 Kim 用户和群组的<span class="highlight-blue">历史会话</span>中提取高价值知识</li>
+        <li>提炼<span class="highlight-purple">问题排查经验</span>和<span class="highlight-green">工具使用模式</span></li>
+        <li><span class="highlight-orange">脱敏后</span>沉淀到 evolution 目录</li>
+        <li>让主实例<span class="highlight">持续进化</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h4>知识资产形成路径</h4>
+        <div class="flow-box" style="flex-wrap: wrap; margin-top: 16px;">
+          <div class="flow-item">群聊 chat-log</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item">workspace 同步</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item">记忆体系</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item" style="background: rgba(63,185,80,0.2); border-color: rgba(63,185,80,0.5);">团队知识资产</div>
+        </div>
+      </div>
+      <div class="info-box" style="margin-top: 20px;">
+        从个人对话走向团队知识资产的基本骨架已经搭建完成
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">12 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>团队版的知识沉淀也不止停在"搜索"。实例侧内置了 knowledge-distillery 这类运维型技能：从 Kim 用户和群组的历史会话中提取高价值知识，提炼问题排查经验和工具使用模式，脱敏后沉淀到 evolution 目录，让主实例持续进化。配合群聊 chat-log、workspace 智能同步和主实例的记忆体系，团队版已经具备从个人对话走向团队知识资产的基本骨架。
+</div>
+
+<!-- SLIDE 13 - 预置技能 -->
+<div class="slide bg-dark">
+  <div class="section-num">03</div>
+  <div class="tag tag-teal">第三章</div>
+  <h2>开箱即用：27+ 预置业务技能</h2>
+  <div class="divider"></div>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <h4>办公技能</h4>
+        <p style="line-height: 1.8;">
+          文档读写、Kim 通知、知识库操作、周报总结、会议行动项、研究分析、管理协同等
+        </p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>运维技能</h4>
+        <p style="line-height: 1.8;">
+          权限巡检、workspace 同步、模型测试、群信息探测、知识蒸馏等
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="success-box" style="margin-top: 24px;">
+    <strong>部署价值：</strong>首次部署后就已不是"空白 Agent 框架"，而是一套能直接投入团队办公的能力包
+  </div>
+  <div class="slide-number">13 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>团队版预置了 27+ 业务技能，覆盖办公技能如文档读写、Kim 通知、知识库操作、周报总结、会议行动项、研究分析、管理协同等，以及运维技能如权限巡检、workspace 同步、模型测试、群信息探测、知识蒸馏等。这使团队版在首次部署后，就已经不是一个"空白 Agent 框架"，而是一套能直接投入团队办公的能力包。
+</div>
+
+<!-- SLIDE 14 - 第四章 -->
+<div class="slide bg-purple">
+  <div class="section-num">04</div>
+  <div class="tag tag-purple">第四章</div>
+  <h2>补齐团队自己的<br>Skill Hub</h2>
+  <div class="divider"></div>
+  <p class="subtitle">技能不再靠手工拷贝和口口相传</p>
+  <div class="slide-number">14 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>接下来进入第四章。为了让技能不再靠手工拷贝和口口相传，团队版同时建设了自己的技能注册中心 Kskill Hub。
+</div>
+
+<!-- SLIDE 15 - Kskill Hub -->
+<div class="slide bg-dark">
+  <div class="section-num">04</div>
+  <div class="tag tag-purple">第四章</div>
+  <h2>Kskill Hub 技能注册中心</h2>
+  <div class="divider"></div>
+  <div class="two-col">
+    <div>
+      <ul>
+        <li>兼容官方 <span class="highlight-blue">clawhub CLI</span> 协议</li>
+        <li>支持 <span class="highlight-purple">Web 管理界面</span> 和 <span class="highlight-purple">kskill CLI</span> 双模式</li>
+        <li><span class="highlight-green">AccessProxy SSO</span> 统一认证</li>
+        <li><span class="highlight-orange">私有技能访问控制</span></li>
+        <li><span class="highlight">版本管理与发布下载</span></li>
+        <li>分享链接和审计日志</li>
+      </ul>
+    </div>
+    <div>
+      <div class="success-box">
+        <strong>核心价值：</strong>skill 不再是散落在某个人目录里的脚本，而是可以被搜索、安装、升级、治理、分享的正式资产
+      </div>
+      <div class="card" style="margin-top: 20px;">
+        <h4>技能生命周期管理</h4>
+        <div class="flow-box">
+          <div class="flow-item">搜索</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item">安装</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item">升级</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item">治理</div>
+          <div class="flow-arrow">→</div>
+                          <div class="flow-item">分享</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">15 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>Kskill Hub 兼容官方 clawhub CLI 协议，支持 Web 管理界面和 kskill CLI 两种使用方式，已经打通了 AccessProxy SSO、私有技能访问控制、版本管理与发布下载、分享链接和审计日志。对团队来说，这意味着 skill 不再只是散落在某个人目录里的脚本，而是可以被搜索、安装、升级、治理、分享的正式资产。
+</div>
+
+<!-- SLIDE 16 - 数字分身 -->
+<div class="slide bg-blue">
+  <div class="section-num">04</div>
+  <div class="tag tag-purple">第四章</div>
+  <h2>精品技能与数字分身</h2>
+  <div class="divider"></div>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <h4>代表性团队技能目录</h4>
+        <p style="line-height: 1.8;">
+          方向判断、头脑风暴、沟通对齐、决策支持、深度阅读、会议追踪、OKR 总结、上下游分析、周报分析等
+        </p>
+      </div>
+      <div class="info-box" style="margin-top: 20px;">
+        <strong>Will 提供：</strong>十多个团队技能，最具代表性
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>hi-will 数字分身</h4>
+        <ul style="margin: 0;">
+          <li>读取云文档素材</li>
+          <li>蒸馏<span class="highlight-purple">管理认知</span>、<span class="highlight-blue">技术判断</span>和<span class="highlight-green">语言风格</span></li>
+          <li>以一致的思考框架回答团队问题</li>
+        </ul>
+        <div class="warning-box" style="margin-top: 16px;">
+          不是简单的人设 prompt，而是一套带知识文件、蒸馏流程、增量更新和安全边界的数字分身机制
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">16 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>当前仓库中已经能看到一组代表性的团队技能目录，覆盖方向判断、头脑风暴、沟通对齐、决策支持、深度阅读、会议追踪、OKR 总结、上下游分析、周报分析等场景。其中以 Will 提供的十多个团队技能最具代表性。hi-will 数字分身则进一步把"技能"推进到"可持续学习的角色系统"：读取云文档素材，蒸馏管理认知、技术判断和语言风格，以一致的思考框架和表达方式，回答团队成员关于管理、成长和技术方向的问题。这不是简单的人设 prompt，而是一套带知识文件、蒸馏流程、增量更新和安全边界的数字分身机制。
+</div>
+
+<!-- SLIDE 17 - 架构总结 -->
+<div class="slide bg-dark">
+  <div class="section-num">05</div>
+  <div class="tag tag-red">第五章</div>
+  <h2>团队版架构层次总结</h2>
+  <div class="divider"></div>
+  <table style="margin-top: 20px;">
+    <thead>
+      <tr>
+        <th style="width: 150px;">层次</th>
+        <th>能力</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="highlight-blue">入口层</span></td>
+        <td>贴近 Kim 等真实协作渠道</td>
+      </tr>
+      <tr>
+        <td><span class="highlight-purple">权限层</span></td>
+        <td>SSO、会话隔离、uid/gid 降权</td>
+      </tr>
+      <tr>
+        <td><span class="highlight-orange">服务层</span></td>
+        <td>claw_service 凭证隔离和结构化代理</td>
+      </tr>
+      <tr>
+        <td><span class="highlight-green">知识层</span></td>
+        <td>知识库 + 知识蒸馏为长期资产</td>
+      </tr>
+      <tr>
+        <td><span class="highlight">生态层</span></td>
+        <td>Kskill Hub 技能分发、升级和复用体系</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="success-box" style="margin-top: 24px;">
+    <strong>完整路径：</strong>从接入、执行到沉淀、扩散的完整能力闭环
+  </div>
+  <div class="slide-number">17 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>这次对外发布，代表着我们已经把团队版 Claw 从一个通用 agent 框架，初步打磨成了一套更适合企业团队实际使用的产品化方案。从入口层的贴近 Kim 等真实协作渠道，到权限层的 SSO、会话隔离、uid/gid 降权，再到服务层的 claw_service 凭证隔离，知识层的知识库加知识蒸馏，以及生态层的 Kskill Hub 技能分发体系，提供的是一条从接入、执行到沉淀、扩散的完整路径。
+</div>
+
+<!-- SLIDE 18 - 后续计划 -->
+<div class="slide bg-blue">
+  <div class="section-num">06</div>
+  <div class="tag tag-blue">第六章</div>
+  <h2>后续计划</h2>
+  <div class="divider"></div>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <h4>功能演进方向</h4>
+        <ul style="margin: 0;">
+          <li>打通 <span class="highlight-blue">Kim 待办系统</span>，支持任务追溯</li>
+          <li>接入 <span class="highlight-purple">KwaiBI</span>，提供更多功能支持</li>
+          <li>持续完善<span class="highlight-green">知识库</span>，让团队 Claw 拥有整个团队的知识和心智</li>
+          <li>模型训练部署、开发任务优化联动</li>
+          <li>支持直接在 TeamClaw 上梳理复用工作流</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="info-box">
+        <strong>愿景：</strong>像一个优秀的同事一样辅助大家完成工作
+      </div>
+      <div class="card" style="margin-top: 20px;">
+        <h4>反馈渠道</h4>
+        <p style="font-size: 14px; color: #8b949e;">
+          使用过程中如有意见或好的使用场景，欢迎反馈到团队龙虾（数字助理）有用案例收集文档
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">18 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>团队版 Claw 仍在开发中。后续我们将继续打通 Kim 待办系统支持任务追溯，接入 KwaiBI 提供更多功能支持，持续完善知识库让团队 Claw 拥有整个团队的知识和心智，像一个优秀的同事一样辅助大家完成工作，同时在模型训练部署、开发任务等方面做优化联动，支持大家直接在 TeamClaw 上梳理复用工作流，提升团队效率。也希望大家在使用过程中多多提意见，如有好的使用场景，欢迎反馈。
+</div>
+
+<!-- SLIDE 19 - Q&A -->
+<div class="slide bg-dark">
+  <div class="qa-content">
+    <h1>Q & A</h1>
+    <div class="divider" style="margin: 0 auto 24px;"></div>
+    <p class="subtitle">感谢聆听</p>
+    <p style="margin-top: 40px; font-size: 16px; color: #6e7681;">
+      体验地址：<span style="color: #58a6ff;">https://team-claw.corp.kuaishou.com/</span>
+    </p>
+  </div>
+  <div class="slide-number">19 / 19</div>
+</div>
+<div class="speech">
+  <strong>【演讲文本】</strong>以上就是团队版 Claw 发布的全部内容。欢迎大家部署体验，也欢迎更多同学继续把自己的场景、技能和工程能力贡献进来，一起把团队版 OpenClaw 打磨成一个真正会持续进化的团队智能工作台。感谢聆听！
+</div>
+
+<!-- ===== PPT ENGINE HTML ===== -->
+<div id="ppt-overlay"></div>
+
+<div id="ppt-overview">
+  <h3>幻灯片总览 — 按 G 或 Esc 退出</h3>
+  <div id="ppt-overview-grid"></div>
+</div>
+
+<script>
+window._originalHTML = document.documentElement.outerHTML;
+</script>
+
+<div id="edit-bar">
+  <button id="edit-toggle-btn">✏️ 编辑模式</button>
+  <button id="edit-save-btn">💾 存草稿</button>
+  <button id="edit-export-btn">⬇️ 导出 HTML</button>
+  <span id="edit-hint">点击文字即可编辑</span>
+</div>
+<div id="edit-toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const SLIDE_W = 1280, SLIDE_H = 720;
+  const isPresenter = new URLSearchParams(location.search).get('mode') === 'presenter';
+  const isAudience  = new URLSearchParams(location.search).get('mode') === 'audience';
+
+  const slides   = Array.from(document.querySelectorAll('.slide'));
+  const speeches = Array.from(document.querySelectorAll('.speech'));
+  const TOTAL    = slides.length;
+
+  let current    = 0;
+  let overviewOn = false;
+  let timerSecs  = 0;
+  let timerRunning = false;
+  let timerInterval = null;
+  let overlayState  = null;
+  let presenterWin  = null;
+
+  const channel = new BroadcastChannel('ppt-sync');
+
+  // ===== EDIT MODE =====
+  const STORAGE_KEY = 'ppt-edit-content';
+  let editMode = false;
+
+  const toggleBtn = document.getElementById('edit-toggle-btn');
+  const saveBtn   = document.getElementById('edit-save-btn');
+  const exportBtn = document.getElementById('edit-export-btn');
+  const hint      = document.getElementById('edit-hint');
+  const toast     = document.getElementById('edit-toast');
+
+  function speechesArr() { return window._pptSpeeches || speeches; }
+  function currentIdx() { return typeof window._pptCurrent === 'number' ? window._pptCurrent : current; }
+
+  function setSlideEditable(enabled) {
+    slides.forEach(s => {
+      if (enabled) s.setAttribute('contenteditable', 'true');
+      else s.removeAttribute('contenteditable');
+    });
+  }
+
+  function showSpeechInPanel() {
+    const panel = document.getElementById('ctrl-speech-text');
+    if (!panel) return;
+    const sp = speechesArr()[currentIdx()];
+    panel.innerHTML = sp ? sp.innerHTML : '';
+    panel.setAttribute('contenteditable', 'true');
+  }
+
+  function syncPanelToSpeech() {
+    const panel = document.getElementById('ctrl-speech-text');
+    if (!panel) return;
+    const sp = speechesArr()[currentIdx()];
+    if (sp) sp.innerHTML = panel.innerHTML;
+  }
+
+  window._editSyncSpeech = syncPanelToSpeech;
+  window._editShowSpeech = showSpeechInPanel;
+  window._editSetSlideEditable = setSlideEditable;
+
+  function enterEditMode() {
+    editMode = true;
+    document.body.classList.add('edit-mode');
+    setSlideEditable(true);
+    showSpeechInPanel();
+    toggleBtn.classList.add('active');
+    toggleBtn.textContent = '✅ 退出编辑';
+    saveBtn.classList.add('visible');
+    exportBtn.classList.add('visible');
+    hint.classList.add('visible');
+    showToast('编辑模式已开启，点击幻灯片或演讲词面板直接修改');
+  }
+
+  function exitEditMode() {
+    syncPanelToSpeech();
+    editMode = false;
+    document.body.classList.remove('edit-mode');
+    setSlideEditable(false);
+    const panel = document.getElementById('ctrl-speech-text');
+    if (panel) panel.removeAttribute('contenteditable');
+    toggleBtn.classList.remove('active');
+    toggleBtn.textContent = '✏️ 编辑模式';
+    saveBtn.classList.remove('visible');
+    exportBtn.classList.remove('visible');
+    hint.classList.remove('visible');
+  }
+
+  function saveDraft() {
+    syncPanelToSpeech();
+    const data = { slides: {}, speeches: {} };
+    slides.forEach((s, i) => { data.slides[i] = s.innerHTML; });
+    speechesArr().forEach((s, i) => { data.speeches[i] = s.innerHTML; });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    showToast('已存入草稿（localStorage）');
+  }
+
+  function loadDraft() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      const firstSlide = data.slides && data.slides[0];
+      if (!firstSlide || typeof firstSlide !== 'string') {
+        localStorage.removeItem(STORAGE_KEY);
+        return;
+      }
+      slides.forEach((s, i) => {
+        if (typeof data.slides[i] === 'string') s.innerHTML = data.slides[i];
+      });
+      speechesArr().forEach((s, i) => {
+        if (data.speeches && typeof data.speeches[i] === 'string') s.innerHTML = data.speeches[i];
+      });
+    } catch(e) { localStorage.removeItem(STORAGE_KEY); }
+  }
+
+  function exportHTML() {
+    syncPanelToSpeech();
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString('<!DOCTYPE html>\n' + window._originalHTML, 'text/html');
+
+    const origSlides = doc.querySelectorAll('.slide');
+    slides.forEach((s, i) => {
+      if (origSlides[i]) origSlides[i].innerHTML = s.innerHTML;
+    });
+
+    const origSpeeches = doc.querySelectorAll('.speech');
+    speechesArr().forEach((s, i) => {
+      if (origSpeeches[i]) origSpeeches[i].innerHTML = s.innerHTML;
+    });
+
+    doc.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    doc.querySelector('body').classList.remove('edit-mode');
+    const scripts = doc.querySelectorAll('script');
+    for (const s of scripts) {
+      if (s.textContent.includes('_originalHTML')) { s.remove(); break; }
+    }
+
+    const html = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'presentation-edited.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('已导出 HTML 文件');
+  }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  toggleBtn.addEventListener('click', () => { if (editMode) exitEditMode(); else enterEditMode(); });
+  saveBtn.addEventListener('click', saveDraft);
+  exportBtn.addEventListener('click', exportHTML);
+
+  // ===== PPT ENGINE =====
+
+  function buildLayout() {
+    const stage    = document.createElement('div');
+    stage.id       = 'ppt-stage';
+    const viewport = document.createElement('div');
+    viewport.id    = 'ppt-slide-viewport';
+
+    slides.forEach(s => viewport.appendChild(s));
+    speeches.forEach(s => s.style.visibility = 'hidden');
+
+    stage.appendChild(viewport);
+    document.body.insertBefore(stage, document.body.firstChild);
+
+    const nextPreviewWrap = document.createElement('div');
+    nextPreviewWrap.innerHTML = `
+      <div id="ppt-next-label">下一页</div>
+      <div id="ppt-next-preview"></div>
+    `;
+
+    const controls = document.createElement('div');
+    controls.id    = 'ppt-controls';
+    if (isAudience) controls.classList.add('hidden');
+
+    controls.innerHTML = `
+      <div id="ctrl-page">
+        <div id="ctrl-page-num">1</div>
+        <div id="ctrl-page-total">/ ${TOTAL}</div>
+        <div id="ctrl-progress"><div id="ctrl-progress-bar"></div></div>
+      </div>
+      <div id="ctrl-speech">
+        <div id="ctrl-speech-label">演讲词</div>
+        <div id="ctrl-speech-text"></div>
+      </div>
+      <div id="ctrl-actions">
+        <div id="ctrl-timer" title="点击开始/暂停 (T)">00:00</div>
+        <div id="ctrl-buttons">
+          <button class="ctrl-btn" id="btn-prev" title="上一页 (←)">&#8592;</button>
+          <button class="ctrl-btn" id="btn-next" title="下一页 (→)">&#8594;</button>
+          <button class="ctrl-btn" id="btn-overview" title="总览 (G)">&#9783;</button>
+          <button class="ctrl-btn" id="btn-fullscreen" title="全屏 (F)">&#9974;</button>
+          <button class="ctrl-btn" id="btn-presenter" title="演讲者视图 (P)">&#9654;</button>
+          <button class="ctrl-btn" id="btn-timer-reset" title="重置计时器 (R)">&#8635;</button>
+        </div>
+        <div id="ctrl-kbd-hint">← → 翻页 &nbsp;|&nbsp; G 总览 &nbsp;|&nbsp; F 全屏<br>B 黑屏 &nbsp;|&nbsp; W 白屏 &nbsp;|&nbsp; P 演讲者视图</div>
+      </div>
+    `;
+
+    document.body.appendChild(controls);
+
+    if (isPresenter) {
+      document.body.classList.add('presenter-mode');
+      document.getElementById('ctrl-page').appendChild(nextPreviewWrap);
+    }
+  }
+
+  function rescale() {
+    const viewport = document.getElementById('ppt-slide-viewport');
+    if (!viewport) return;
+    const stage = document.getElementById('ppt-stage');
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight;
+    const scale = Math.min(sw / SLIDE_W, sh / SLIDE_H);
+    viewport.style.transform = `scale(${scale})`;
+  }
+
+  function goTo(idx, broadcast) {
+    if (idx < 0 || idx >= TOTAL) return;
+
+    if (document.body.classList.contains('edit-mode') && window._editSyncSpeech) {
+      window._editSyncSpeech();
+    }
+
+    const prev = current;
+    current = idx;
+
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'exit-left');
+      if (i === prev && i !== current) {
+        s.classList.add('exit-left');
+        setTimeout(() => s.classList.remove('exit-left'), 350);
+      }
+    });
+
+    requestAnimationFrame(() => {
+      slides[current].classList.remove('exit-left');
+      slides[current].classList.add('active');
+      if (document.body.classList.contains('edit-mode')) {
+        if (window._editShowSpeech) window._editShowSpeech();
+      }
+    });
+
+    window._pptCurrent = current;
+    updateControls();
+    updateHash();
+    updateNextPreview();
+
+    if (broadcast !== false) {
+      channel.postMessage({ type: 'slide', index: current });
+    }
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  function updateControls() {
+    const numEl    = document.getElementById('ctrl-page-num');
+    const barEl    = document.getElementById('ctrl-progress-bar');
+    const speechEl = document.getElementById('ctrl-speech-text');
+    if (!numEl) return;
+
+    numEl.textContent = current + 1;
+    barEl.style.width = ((current + 1) / TOTAL * 100) + '%';
+
+    if (document.body.classList.contains('edit-mode')) {
+      return;
+    }
+
+    const speechDiv = speechesArr()[current];
+    if (speechDiv) {
+      speechEl.innerHTML = speechDiv.innerHTML;
+    } else {
+      speechEl.innerHTML = '<span style="color:#484f58">（本页无演讲词）</span>';
+    }
+  }
+
+  function updateHash() {
+    history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  function updateNextPreview() {
+    const previewEl = document.getElementById('ppt-next-preview');
+    if (!previewEl) return;
+    previewEl.innerHTML = '';
+    const nextIdx = current + 1;
+    if (nextIdx >= TOTAL) {
+      previewEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#484f58;font-size:13px;">最后一页</div>';
+      return;
+    }
+    const clone = slides[nextIdx].cloneNode(true);
+    clone.classList.remove('active', 'exit-left');
+    clone.style.display = 'flex';
+    clone.style.opacity = '1';
+    clone.style.transform = 'none';
+    clone.style.transition = 'none';
+    clone.classList.add('slide-clone');
+    const scale = 280 / SLIDE_W;
+    clone.style.transform = `scale(${scale})`;
+    previewEl.appendChild(clone);
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  document.addEventListener('fullscreenchange', rescale);
+
+  function timerTick() { timerSecs++; renderTimer(); }
+
+  function renderTimer() {
+    const el = document.getElementById('ctrl-timer');
+    if (!el) return;
+    const m = String(Math.floor(timerSecs / 60)).padStart(2, '0');
+    const s = String(timerSecs % 60).padStart(2, '0');
+    el.textContent = `${m}:${s}`;
+    el.classList.toggle('running', timerRunning);
+    el.classList.toggle('paused', !timerRunning && timerSecs > 0);
+  }
+
+  function timerToggle() {
+    if (timerRunning) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+    } else {
+      timerRunning = true;
+      timerInterval = setInterval(timerTick, 1000);
+    }
+    renderTimer();
+    channel.postMessage({ type: 'timer', state: timerRunning ? 'start' : 'pause' });
+  }
+
+  function timerReset() {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerSecs = 0;
+    renderTimer();
+    channel.postMessage({ type: 'timer', state: 'reset' });
+  }
+
+  function buildOverviewGrid() {
+    const grid = document.getElementById('ppt-overview-grid');
+    
+    if (grid.clientWidth === 0) {
+      requestAnimationFrame(buildOverviewGrid);
+      return;
+    }
+    
+    grid.innerHTML = '';
+    slides.forEach((slide, i) => {
+      const thumb = document.createElement('div');
+      thumb.className = 'overview-thumb' + (i === current ? ' current' : '');
+      thumb.dataset.index = i;
+
+      const inner = document.createElement('div');
+      inner.className = 'overview-thumb-inner';
+
+      const clone = slide.cloneNode(true);
+      clone.classList.remove('active', 'exit-left');
+      clone.style.display = 'flex';
+      clone.style.opacity = '1';
+      clone.style.transform = 'none';
+      clone.style.transition = 'none';
+      clone.classList.add('slide-clone');
+      const thumbW = grid.clientWidth / 4 - 12;
+      const scale  = thumbW / SLIDE_W;
+      clone.style.transform = `scale(${scale})`;
+      clone.style.width      = SLIDE_W + 'px';
+      clone.style.height     = SLIDE_H + 'px';
+
+      inner.appendChild(clone);
+
+      const label = document.createElement('div');
+      label.className   = 'overview-thumb-label';
+      label.textContent = i + 1;
+
+      thumb.appendChild(inner);
+      thumb.appendChild(label);
+      thumb.addEventListener('click', () => { goTo(i); toggleOverview(); });
+      grid.appendChild(thumb);
+    });
+  }
+
+  function toggleOverview() {
+    const ov = document.getElementById('ppt-overview');
+    overviewOn = !overviewOn;
+    if (overviewOn) { buildOverviewGrid(); ov.classList.add('visible'); }
+    else { ov.classList.remove('visible'); }
+  }
+
+  function toggleOverlay(color) {
+    const el = document.getElementById('ppt-overlay');
+    if (overlayState === color) { el.className = ''; overlayState = null; }
+    else { el.className = color; overlayState = color; }
+  }
+
+  document.getElementById('ppt-overlay').addEventListener('click', () => {
+    document.getElementById('ppt-overlay').className = '';
+    overlayState = null;
+  });
+
+  function openPresenter() {
+    const url = location.href.split('#')[0].split('?')[0] + '?mode=presenter#' + (current + 1);
+    presenterWin = window.open(url, 'ppt-presenter', 'width=1280,height=800,resizable=yes');
+  }
+
+  const wheelDebounce = { last: 0 };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    
+    if (editMode && e.key !== 'e' && e.key !== 'E') return;
+    
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+        e.preventDefault(); if (!overviewOn) next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); if (!overviewOn) prev(); break;
+      case 'f': case 'F': toggleFullscreen(); break;
+      case 'g': case 'G': toggleOverview(); break;
+      case 'e': case 'E': if (editMode) exitEditMode(); else enterEditMode(); break;
+      case 'Escape':
+        if (overviewOn) toggleOverview();
+        else if (overlayState) { document.getElementById('ppt-overlay').className = ''; overlayState = null; }
+        break;
+      case 'b': case 'B': if (!overviewOn && !editMode) toggleOverlay('black'); break;
+      case 'w': case 'W': if (!overviewOn && !editMode) toggleOverlay('white'); break;
+      case 't': case 'T': timerToggle(); break;
+      case 'r': case 'R': timerReset(); break;
+      case 'p': case 'P': openPresenter(); break;
+      default:
+        if (e.key >= '1' && e.key <= '9') goTo(parseInt(e.key) - 1);
+        break;
+    }
+  });
+
+  window.addEventListener('wheel', (e) => {
+    if (editMode) return;
+    const now = Date.now();
+    if (now - wheelDebounce.last < 400) return;
+    wheelDebounce.last = now;
+    if (e.deltaY > 0) next(); else prev();
+  }, { passive: true });
+
+  function bindButtons() {
+    document.getElementById('btn-prev')?.addEventListener('click', prev);
+    document.getElementById('btn-next')?.addEventListener('click', next);
+    document.getElementById('btn-overview')?.addEventListener('click', toggleOverview);
+    document.getElementById('btn-fullscreen')?.addEventListener('click', toggleFullscreen);
+    document.getElementById('btn-presenter')?.addEventListener('click', openPresenter);
+    document.getElementById('btn-timer-reset')?.addEventListener('click', timerReset);
+    document.getElementById('ctrl-timer')?.addEventListener('click', timerToggle);
+  }
+
+  channel.addEventListener('message', (e) => {
+    const { type, index, state } = e.data;
+    if (type === 'slide' && index !== current) goTo(index, false);
+    if (type === 'timer') {
+      if (state === 'start' && !timerRunning) timerToggle();
+      if (state === 'pause' && timerRunning) timerToggle();
+      if (state === 'reset') timerReset();
+    }
+  });
+
+  function init() {
+    buildLayout();
+    bindButtons();
+    const hashIdx  = parseInt(location.hash.replace('#', '')) - 1;
+    const startIdx = (hashIdx >= 0 && hashIdx < TOTAL) ? hashIdx : 0;
+    if (isAudience) document.getElementById('ppt-controls').classList.add('hidden');
+    goTo(startIdx, false);
+    rescale();
+    window.addEventListener('resize', rescale);
+    window.addEventListener('load', loadDraft);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>

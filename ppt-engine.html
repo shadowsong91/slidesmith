@@ -1,0 +1,1048 @@
+<!--
+  PPT ENGINE — copy into your presentation HTML
+  =============================================
+  1. Copy <style id="ppt-engine-style"> block into <head>
+  2. Copy <!-- PPT ENGINE HTML --> section + <script> block before </body>
+  3. Do NOT modify engine code
+
+  NEW IN v2:
+  - Edit mode: press E or click button to edit slides/speeches directly
+  - Draft storage: auto-save to localStorage, restore on reload
+  - Export HTML: download edited presentation as new file
+  - Fullscreen hides controls + edit bar
+  - Bug fixes: speech editing, exit-left cleanup, overview thumbnails, file:// support
+-->
+
+<!-- ========== PASTE INTO <head> ========== -->
+<style id="ppt-engine-style">
+  /* ===== PPT ENGINE STYLES ===== */
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    background: #060a0f;
+  }
+
+  #ppt-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  #ppt-slide-viewport {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    transform-origin: center center;
+  }
+
+  #ppt-slide-viewport .slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1280px;
+    min-height: 720px;
+    height: 720px;
+    margin: 0;
+    border-radius: 8px;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateX(30px);
+    overflow: hidden;
+  }
+
+  #ppt-slide-viewport .slide.active {
+    display: flex;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  #ppt-slide-viewport .slide.exit-left {
+    display: flex;
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  .speech {
+    visibility: hidden;
+    position: absolute;
+    pointer-events: none;
+  }
+
+  #ppt-controls {
+    flex-shrink: 0;
+    height: 180px;
+    background: #0d1117;
+    border-top: 1px solid #30363d;
+    display: grid;
+    grid-template-columns: 160px 1fr 200px;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  #ppt-controls.hidden {
+    display: none;
+  }
+
+  #ctrl-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #30363d;
+    padding: 16px;
+    gap: 8px;
+  }
+
+  #ctrl-page-num {
+    font-size: 36px;
+    font-weight: 800;
+    color: #58a6ff;
+    line-height: 1;
+  }
+
+  #ctrl-page-total {
+    font-size: 14px;
+    color: #8b949e;
+  }
+
+  #ctrl-progress {
+    width: 100%;
+    height: 4px;
+    background: #21262d;
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+
+  #ctrl-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #58a6ff, #bc8cff);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  #ctrl-speech {
+    padding: 16px 24px;
+    overflow-y: auto;
+    border-right: 1px solid #30363d;
+  }
+
+  #ctrl-speech-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #58a6ff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  #ctrl-speech-text {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #8b949e;
+  }
+
+  #ctrl-speech-text strong {
+    color: #c9d1d9;
+  }
+
+  #ctrl-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  #ctrl-timer {
+    font-size: 28px;
+    font-weight: 700;
+    color: #e6edf3;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+
+  #ctrl-timer:hover { background: #21262d; }
+  #ctrl-timer.running { color: #3fb950; }
+  #ctrl-timer.paused { color: #f0883e; }
+
+  #ctrl-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .ctrl-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #30363d;
+    background: #161b22;
+    border-radius: 8px;
+    color: #c9d1d9;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .ctrl-btn:hover {
+    background: #21262d;
+    border-color: #58a6ff;
+    color: #58a6ff;
+  }
+
+  .ctrl-btn[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  #ctrl-kbd-hint {
+    font-size: 11px;
+    color: #484f58;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  #ppt-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  #ppt-overlay.black { background: #000; opacity: 1; pointer-events: all; }
+  #ppt-overlay.white { background: #fff; opacity: 1; pointer-events: all; }
+
+  #ppt-overview {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 8000;
+    background: rgba(6,10,15,0.96);
+    overflow-y: auto;
+    padding: 40px;
+  }
+
+  #ppt-overview.visible {
+    display: block;
+  }
+
+  #ppt-overview h3 {
+    color: #8b949e;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  #ppt-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .overview-thumb {
+    cursor: pointer;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.15s, transform 0.15s;
+    position: relative;
+  }
+
+  .overview-thumb:hover {
+    border-color: #58a6ff;
+    transform: scale(1.02);
+  }
+
+  .overview-thumb.current {
+    border-color: #bc8cff;
+    box-shadow: 0 0 0 2px rgba(188,140,255,0.3);
+  }
+
+  .overview-thumb-inner {
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    position: relative;
+    background: #0d1117;
+  }
+
+  .overview-thumb-inner .slide-clone {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1280px;
+    height: 720px;
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
+  .overview-thumb-label {
+    position: absolute;
+    bottom: 6px;
+    right: 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 600;
+  }
+
+  :fullscreen #ppt-controls { display: none !important; }
+  :fullscreen #edit-bar { display: none !important; }
+  :fullscreen #ppt-stage { height: 100vh; }
+  :fullscreen body { flex-direction: column; }
+
+  body.presenter-mode #ppt-stage {
+    height: 50vh;
+  }
+
+  body.presenter-mode #ppt-controls {
+    height: calc(50vh - 1px);
+    grid-template-columns: 220px 1fr 240px;
+  }
+
+  body.presenter-mode #ctrl-speech {
+    padding: 20px 28px;
+  }
+
+  body.presenter-mode #ctrl-speech-text {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  body.presenter-mode #ppt-next-preview {
+    display: block;
+  }
+
+  #ppt-next-preview {
+    display: none;
+    width: 280px;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    background: #0d1117;
+  }
+
+  #ppt-next-preview .slide-clone {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1280px;
+    height: 720px;
+    transform-origin: top left;
+    transform: scale(calc(280/1280));
+    pointer-events: none;
+  }
+
+  #ppt-next-label {
+    font-size: 11px;
+    color: #484f58;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ===== EDIT MODE STYLES ===== */
+  #edit-bar {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 6px 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    font-family: -apple-system, 'PingFang SC', sans-serif;
+  }
+
+  #edit-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    background: #0d1117;
+    color: #8b949e;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  #edit-toggle-btn:hover {
+    border-color: #58a6ff;
+    color: #58a6ff;
+  }
+
+  #edit-toggle-btn.active {
+    background: rgba(88,166,255,0.15);
+    border-color: #58a6ff;
+    color: #58a6ff;
+  }
+
+  #edit-save-btn {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(63,185,80,0.4);
+    background: rgba(63,185,80,0.12);
+    color: #3fb950;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  #edit-save-btn:hover {
+    background: rgba(63,185,80,0.22);
+  }
+
+  #edit-save-btn.visible {
+    display: flex;
+  }
+
+  #edit-export-btn {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(188,140,255,0.4);
+    background: rgba(188,140,255,0.12);
+    color: #bc8cff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  #edit-export-btn:hover {
+    background: rgba(188,140,255,0.22);
+  }
+
+  #edit-export-btn.visible {
+    display: flex;
+  }
+
+  #edit-hint {
+    display: none;
+    font-size: 11px;
+    color: #484f58;
+    padding: 0 4px;
+  }
+
+  #edit-hint.visible {
+    display: inline;
+  }
+
+  body.edit-mode .slide {
+    cursor: text;
+  }
+
+  body.edit-mode [contenteditable="true"] {
+    outline: none;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+
+  body.edit-mode [contenteditable="true"]:hover {
+    background: rgba(88,166,255,0.08);
+    cursor: text;
+  }
+
+  body.edit-mode [contenteditable="true"]:focus {
+    background: rgba(88,166,255,0.12);
+    box-shadow: 0 0 0 1px rgba(88,166,255,0.4);
+  }
+
+  body.edit-mode #ctrl-speech-text [contenteditable="true"]:hover {
+    background: rgba(88,166,255,0.1);
+  }
+
+  #edit-toast {
+    position: fixed;
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: #c9d1d9;
+    font-family: -apple-system, 'PingFang SC', sans-serif;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  #edit-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+
+
+<!-- ========== PASTE BEFORE </body> ========== -->
+
+<!-- ===== PPT ENGINE HTML ===== -->
+<div id="ppt-overlay"></div>
+
+<div id="ppt-overview">
+  <h3>幻灯片总览 — 按 G 或 Esc 退出</h3>
+  <div id="ppt-overview-grid"></div>
+</div>
+
+<script>
+window._originalHTML = document.documentElement.outerHTML;
+</script>
+
+<div id="edit-bar">
+  <button id="edit-toggle-btn">✏️ 编辑模式</button>
+  <button id="edit-save-btn">💾 存草稿</button>
+  <button id="edit-export-btn">⬇️ 导出 HTML</button>
+  <span id="edit-hint">点击文字即可编辑</span>
+</div>
+<div id="edit-toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const SLIDE_W = 1280, SLIDE_H = 720;
+  const isPresenter = new URLSearchParams(location.search).get('mode') === 'presenter';
+  const isAudience  = new URLSearchParams(location.search).get('mode') === 'audience';
+
+  const slides   = Array.from(document.querySelectorAll('.slide'));
+  const speeches = Array.from(document.querySelectorAll('.speech'));
+  const TOTAL    = slides.length;
+
+  let current    = 0;
+  let overviewOn = false;
+  let timerSecs  = 0;
+  let timerRunning = false;
+  let timerInterval = null;
+  let overlayState  = null;
+  let presenterWin  = null;
+
+  const channel = new BroadcastChannel('ppt-sync');
+
+  // ===== EDIT MODE =====
+  const STORAGE_KEY = 'ppt-edit-content';
+  let editMode = false;
+
+  const toggleBtn = document.getElementById('edit-toggle-btn');
+  const saveBtn   = document.getElementById('edit-save-btn');
+  const exportBtn = document.getElementById('edit-export-btn');
+  const hint      = document.getElementById('edit-hint');
+  const toast     = document.getElementById('edit-toast');
+
+  function speechesArr() { return window._pptSpeeches || speeches; }
+  function currentIdx() { return typeof window._pptCurrent === 'number' ? window._pptCurrent : current; }
+
+  function setSlideEditable(enabled) {
+    slides.forEach(s => {
+      if (enabled) s.setAttribute('contenteditable', 'true');
+      else s.removeAttribute('contenteditable');
+    });
+  }
+
+  function showSpeechInPanel() {
+    const panel = document.getElementById('ctrl-speech-text');
+    if (!panel) return;
+    const sp = speechesArr()[currentIdx()];
+    panel.innerHTML = sp ? sp.innerHTML : '';
+    panel.setAttribute('contenteditable', 'true');
+  }
+
+  function syncPanelToSpeech() {
+    const panel = document.getElementById('ctrl-speech-text');
+    if (!panel) return;
+    const sp = speechesArr()[currentIdx()];
+    if (sp) sp.innerHTML = panel.innerHTML;
+  }
+
+  window._editSyncSpeech = syncPanelToSpeech;
+  window._editShowSpeech = showSpeechInPanel;
+  window._editSetSlideEditable = setSlideEditable;
+
+  function enterEditMode() {
+    editMode = true;
+    document.body.classList.add('edit-mode');
+    setSlideEditable(true);
+    showSpeechInPanel();
+    toggleBtn.classList.add('active');
+    toggleBtn.textContent = '✅ 退出编辑';
+    saveBtn.classList.add('visible');
+    exportBtn.classList.add('visible');
+    hint.classList.add('visible');
+    showToast('编辑模式已开启，点击幻灯片或演讲词面板直接修改');
+  }
+
+  function exitEditMode() {
+    syncPanelToSpeech();
+    editMode = false;
+    document.body.classList.remove('edit-mode');
+    setSlideEditable(false);
+    const panel = document.getElementById('ctrl-speech-text');
+    if (panel) panel.removeAttribute('contenteditable');
+    toggleBtn.classList.remove('active');
+    toggleBtn.textContent = '✏️ 编辑模式';
+    saveBtn.classList.remove('visible');
+    exportBtn.classList.remove('visible');
+    hint.classList.remove('visible');
+  }
+
+  function saveDraft() {
+    syncPanelToSpeech();
+    const data = { slides: {}, speeches: {} };
+    slides.forEach((s, i) => { data.slides[i] = s.innerHTML; });
+    speechesArr().forEach((s, i) => { data.speeches[i] = s.innerHTML; });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    showToast('已存入草稿（localStorage）');
+  }
+
+  function loadDraft() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      const firstSlide = data.slides && data.slides[0];
+      if (!firstSlide || typeof firstSlide !== 'string') {
+        localStorage.removeItem(STORAGE_KEY);
+        return;
+      }
+      slides.forEach((s, i) => {
+        if (typeof data.slides[i] === 'string') s.innerHTML = data.slides[i];
+      });
+      speechesArr().forEach((s, i) => {
+        if (data.speeches && typeof data.speeches[i] === 'string') s.innerHTML = data.speeches[i];
+      });
+    } catch(e) { localStorage.removeItem(STORAGE_KEY); }
+  }
+
+  function exportHTML() {
+    syncPanelToSpeech();
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString('<!DOCTYPE html>\n' + window._originalHTML, 'text/html');
+
+    const origSlides = doc.querySelectorAll('.slide');
+    slides.forEach((s, i) => {
+      if (origSlides[i]) origSlides[i].innerHTML = s.innerHTML;
+    });
+
+    const origSpeeches = doc.querySelectorAll('.speech');
+    speechesArr().forEach((s, i) => {
+      if (origSpeeches[i]) origSpeeches[i].innerHTML = s.innerHTML;
+    });
+
+    doc.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    doc.querySelector('body').classList.remove('edit-mode');
+    const scripts = doc.querySelectorAll('script');
+    for (const s of scripts) {
+      if (s.textContent.includes('_originalHTML')) { s.remove(); break; }
+    }
+
+    const html = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'presentation-edited.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('已导出 HTML 文件');
+  }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  toggleBtn.addEventListener('click', () => { if (editMode) exitEditMode(); else enterEditMode(); });
+  saveBtn.addEventListener('click', saveDraft);
+  exportBtn.addEventListener('click', exportHTML);
+
+  // ===== PPT ENGINE =====
+
+  function buildLayout() {
+    const stage    = document.createElement('div');
+    stage.id       = 'ppt-stage';
+    const viewport = document.createElement('div');
+    viewport.id    = 'ppt-slide-viewport';
+
+    slides.forEach(s => viewport.appendChild(s));
+    speeches.forEach(s => s.style.visibility = 'hidden');
+
+    stage.appendChild(viewport);
+    document.body.insertBefore(stage, document.body.firstChild);
+
+    const nextPreviewWrap = document.createElement('div');
+    nextPreviewWrap.innerHTML = `
+      <div id="ppt-next-label">下一页</div>
+      <div id="ppt-next-preview"></div>
+    `;
+
+    const controls = document.createElement('div');
+    controls.id    = 'ppt-controls';
+    if (isAudience) controls.classList.add('hidden');
+
+    controls.innerHTML = `
+      <div id="ctrl-page">
+        <div id="ctrl-page-num">1</div>
+        <div id="ctrl-page-total">/ ${TOTAL}</div>
+        <div id="ctrl-progress"><div id="ctrl-progress-bar"></div></div>
+      </div>
+      <div id="ctrl-speech">
+        <div id="ctrl-speech-label">演讲词</div>
+        <div id="ctrl-speech-text"></div>
+      </div>
+      <div id="ctrl-actions">
+        <div id="ctrl-timer" title="点击开始/暂停 (T)">00:00</div>
+        <div id="ctrl-buttons">
+          <button class="ctrl-btn" id="btn-prev" title="上一页 (←)">&#8592;</button>
+          <button class="ctrl-btn" id="btn-next" title="下一页 (→)">&#8594;</button>
+          <button class="ctrl-btn" id="btn-overview" title="总览 (G)">&#9783;</button>
+          <button class="ctrl-btn" id="btn-fullscreen" title="全屏 (F)">&#9974;</button>
+          <button class="ctrl-btn" id="btn-presenter" title="演讲者视图 (P)">&#9654;</button>
+          <button class="ctrl-btn" id="btn-timer-reset" title="重置计时器 (R)">&#8635;</button>
+        </div>
+        <div id="ctrl-kbd-hint">← → 翻页 &nbsp;|&nbsp; G 总览 &nbsp;|&nbsp; F 全屏<br>B 黑屏 &nbsp;|&nbsp; W 白屏 &nbsp;|&nbsp; P 演讲者视图</div>
+      </div>
+    `;
+
+    document.body.appendChild(controls);
+
+    if (isPresenter) {
+      document.body.classList.add('presenter-mode');
+      document.getElementById('ctrl-page').appendChild(nextPreviewWrap);
+    }
+  }
+
+  function rescale() {
+    const viewport = document.getElementById('ppt-slide-viewport');
+    if (!viewport) return;
+    const stage = document.getElementById('ppt-stage');
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight;
+    const scale = Math.min(sw / SLIDE_W, sh / SLIDE_H);
+    viewport.style.transform = `scale(${scale})`;
+  }
+
+  function goTo(idx, broadcast) {
+    if (idx < 0 || idx >= TOTAL) return;
+
+    if (document.body.classList.contains('edit-mode') && window._editSyncSpeech) {
+      window._editSyncSpeech();
+    }
+
+    const prev = current;
+    current = idx;
+
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'exit-left');
+      if (i === prev && i !== current) {
+        s.classList.add('exit-left');
+        setTimeout(() => s.classList.remove('exit-left'), 350);
+      }
+    });
+
+    requestAnimationFrame(() => {
+      slides[current].classList.remove('exit-left');
+      slides[current].classList.add('active');
+      if (document.body.classList.contains('edit-mode')) {
+        if (window._editShowSpeech) window._editShowSpeech();
+      }
+    });
+
+    window._pptCurrent = current;
+    updateControls();
+    updateHash();
+    updateNextPreview();
+
+    if (broadcast !== false) {
+      channel.postMessage({ type: 'slide', index: current });
+    }
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  function updateControls() {
+    const numEl    = document.getElementById('ctrl-page-num');
+    const barEl    = document.getElementById('ctrl-progress-bar');
+    const speechEl = document.getElementById('ctrl-speech-text');
+    if (!numEl) return;
+
+    numEl.textContent = current + 1;
+    barEl.style.width = ((current + 1) / TOTAL * 100) + '%';
+
+    if (document.body.classList.contains('edit-mode')) {
+      return;
+    }
+
+    const speechDiv = speechesArr()[current];
+    if (speechDiv) {
+      speechEl.innerHTML = speechDiv.innerHTML;
+    } else {
+      speechEl.innerHTML = '<span style="color:#484f58">（本页无演讲词）</span>';
+    }
+  }
+
+  function updateHash() {
+    history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  function updateNextPreview() {
+    const previewEl = document.getElementById('ppt-next-preview');
+    if (!previewEl) return;
+    previewEl.innerHTML = '';
+    const nextIdx = current + 1;
+    if (nextIdx >= TOTAL) {
+      previewEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#484f58;font-size:13px;">最后一页</div>';
+      return;
+    }
+    const clone = slides[nextIdx].cloneNode(true);
+    clone.classList.remove('active', 'exit-left');
+    clone.style.display = 'flex';
+    clone.style.opacity = '1';
+    clone.style.transform = 'none';
+    clone.style.transition = 'none';
+    clone.classList.add('slide-clone');
+    const scale = 280 / SLIDE_W;
+    clone.style.transform = `scale(${scale})`;
+    previewEl.appendChild(clone);
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  document.addEventListener('fullscreenchange', rescale);
+
+  function timerTick() { timerSecs++; renderTimer(); }
+
+  function renderTimer() {
+    const el = document.getElementById('ctrl-timer');
+    if (!el) return;
+    const m = String(Math.floor(timerSecs / 60)).padStart(2, '0');
+    const s = String(timerSecs % 60).padStart(2, '0');
+    el.textContent = `${m}:${s}`;
+    el.classList.toggle('running', timerRunning);
+    el.classList.toggle('paused', !timerRunning && timerSecs > 0);
+  }
+
+  function timerToggle() {
+    if (timerRunning) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+    } else {
+      timerRunning = true;
+      timerInterval = setInterval(timerTick, 1000);
+    }
+    renderTimer();
+    channel.postMessage({ type: 'timer', state: timerRunning ? 'start' : 'pause' });
+  }
+
+  function timerReset() {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerSecs = 0;
+    renderTimer();
+    channel.postMessage({ type: 'timer', state: 'reset' });
+  }
+
+  function buildOverviewGrid() {
+    const grid = document.getElementById('ppt-overview-grid');
+    
+    // Fix: wait for grid to be visible before calculating scale
+    if (grid.clientWidth === 0) {
+      requestAnimationFrame(buildOverviewGrid);
+      return;
+    }
+    
+    grid.innerHTML = '';
+    slides.forEach((slide, i) => {
+      const thumb = document.createElement('div');
+      thumb.className = 'overview-thumb' + (i === current ? ' current' : '');
+      thumb.dataset.index = i;
+
+      const inner = document.createElement('div');
+      inner.className = 'overview-thumb-inner';
+
+      const clone = slide.cloneNode(true);
+      clone.classList.remove('active', 'exit-left');
+      clone.style.display = 'flex';
+      clone.style.opacity = '1';
+      clone.style.transform = 'none';
+      clone.style.transition = 'none';
+      clone.classList.add('slide-clone');
+      const thumbW = grid.clientWidth / 4 - 12;
+      const scale  = thumbW / SLIDE_W;
+      clone.style.transform = `scale(${scale})`;
+      clone.style.width      = SLIDE_W + 'px';
+      clone.style.height     = SLIDE_H + 'px';
+
+      inner.appendChild(clone);
+
+      const label = document.createElement('div');
+      label.className   = 'overview-thumb-label';
+      label.textContent = i + 1;
+
+      thumb.appendChild(inner);
+      thumb.appendChild(label);
+      thumb.addEventListener('click', () => { goTo(i); toggleOverview(); });
+      grid.appendChild(thumb);
+    });
+  }
+
+  function toggleOverview() {
+    const ov = document.getElementById('ppt-overview');
+    overviewOn = !overviewOn;
+    if (overviewOn) { buildOverviewGrid(); ov.classList.add('visible'); }
+    else { ov.classList.remove('visible'); }
+  }
+
+  function toggleOverlay(color) {
+    const el = document.getElementById('ppt-overlay');
+    if (overlayState === color) { el.className = ''; overlayState = null; }
+    else { el.className = color; overlayState = color; }
+  }
+
+  document.getElementById('ppt-overlay').addEventListener('click', () => {
+    document.getElementById('ppt-overlay').className = '';
+    overlayState = null;
+  });
+
+  function openPresenter() {
+    const url = location.href.split('#')[0].split('?')[0] + '?mode=presenter#' + (current + 1);
+    presenterWin = window.open(url, 'ppt-presenter', 'width=1280,height=800,resizable=yes');
+  }
+
+  const wheelDebounce = { last: 0 };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    
+    // Fix: edit mode blocks all shortcuts
+    if (editMode && e.key !== 'e' && e.key !== 'E') return;
+    
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+        e.preventDefault(); if (!overviewOn) next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); if (!overviewOn) prev(); break;
+      case 'f': case 'F': toggleFullscreen(); break;
+      case 'g': case 'G': toggleOverview(); break;
+      case 'e': case 'E': if (editMode) exitEditMode(); else enterEditMode(); break;
+      case 'Escape':
+        if (overviewOn) toggleOverview();
+        else if (overlayState) { document.getElementById('ppt-overlay').className = ''; overlayState = null; }
+        break;
+      case 'b': case 'B': if (!overviewOn && !editMode) toggleOverlay('black'); break;
+      case 'w': case 'W': if (!overviewOn && !editMode) toggleOverlay('white'); break;
+      case 't': case 'T': timerToggle(); break;
+      case 'r': case 'R': timerReset(); break;
+      case 'p': case 'P': openPresenter(); break;
+      default:
+        if (e.key >= '1' && e.key <= '9') goTo(parseInt(e.key) - 1);
+        break;
+    }
+  });
+
+  window.addEventListener('wheel', (e) => {
+    if (editMode) return;
+    const now = Date.now();
+    if (now - wheelDebounce.last < 400) return;
+    wheelDebounce.last = now;
+    if (e.deltaY > 0) next(); else prev();
+  }, { passive: true });
+
+  function bindButtons() {
+    document.getElementById('btn-prev')?.addEventListener('click', prev);
+    document.getElementById('btn-next')?.addEventListener('click', next);
+    document.getElementById('btn-overview')?.addEventListener('click', toggleOverview);
+    document.getElementById('btn-fullscreen')?.addEventListener('click', toggleFullscreen);
+    document.getElementById('btn-presenter')?.addEventListener('click', openPresenter);
+    document.getElementById('btn-timer-reset')?.addEventListener('click', timerReset);
+    document.getElementById('ctrl-timer')?.addEventListener('click', timerToggle);
+  }
+
+  channel.addEventListener('message', (e) => {
+    const { type, index, state } = e.data;
+    if (type === 'slide' && index !== current) goTo(index, false);
+    if (type === 'timer') {
+      if (state === 'start' && !timerRunning) timerToggle();
+      if (state === 'pause' && timerRunning) timerToggle();
+      if (state === 'reset') timerReset();
+    }
+  });
+
+  function init() {
+    buildLayout();
+    bindButtons();
+    const hashIdx  = parseInt(location.hash.replace('#', '')) - 1;
+    const startIdx = (hashIdx >= 0 && hashIdx < TOTAL) ? hashIdx : 0;
+    if (isAudience) document.getElementById('ppt-controls').classList.add('hidden');
+    goTo(startIdx, false);
+    rescale();
+    window.addEventListener('resize', rescale);
+    window.addEventListener('load', loadDraft);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
