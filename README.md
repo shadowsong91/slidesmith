@@ -105,7 +105,7 @@ Quickly generate proposals from product specs or customer requirements.
 ### Basic Usage
 
 ```
-User: /slidesmith https://internal.wiki/project-spec
+User: /doc-to-presentation https://internal.wiki/project-spec
 
 [AI reads document and generates slides]
 

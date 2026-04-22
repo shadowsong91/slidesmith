@@ -1,5 +1,5 @@
 ---
-name: slidesmith
+name: doc-to-presentation
 description: Convert any document into an interactive HTML presentation with speaker notes, slide navigation, fullscreen, and dual-screen presenter view.
 ---
 
