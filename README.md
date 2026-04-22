@@ -28,6 +28,7 @@ This workflow hasn't changed since the 1990s. Meanwhile, AI assistants like Clau
 | File sharing/syncing | Single HTML file, shareable link |
 | Static output | Real-time editing, live updates |
 | Speaker notes separate | Notes integrated, dual-screen ready |
+| Template monotony | Dynamic themes, flexible layouts |
 | Knowledge locked in files | Structured, searchable content |
 
 ## Key Features
@@ -40,6 +41,14 @@ A single `.html` file with everything built-in:
 - Slide engine (no external libraries)
 - Responsive scaling (16:9, any screen)
 - All styling embedded
+
+### 🎨 Beautiful by Default
+HTML presentations break free from template monotony:
+- Dynamic color themes per section (dark, blue, purple, teal, orange, red)
+- Flexible layouts: two-column, cards, flow diagrams, tables
+- Code blocks with syntax highlighting
+- Professional typography and spacing
+- No more "death by bullet points"
 
 ### 🎮 Presentation Controls
 Full keyboard navigation:
@@ -96,7 +105,7 @@ Quickly generate proposals from product specs or customer requirements.
 ### Basic Usage
 
 ```
-User: /create-presentation https://internal.wiki/project-spec
+User: /slidesmith https://internal.wiki/project-spec
 
 [AI reads document and generates slides]
 
